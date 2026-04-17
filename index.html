@@ -7,57 +7,95 @@
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; color: #333; line-height: 1.6; }
     h1 { color: #2E7D32; } h2 { color: #1B5E20; margin-top: 30px; }
+    .callout { background: #FFF8E1; border-left: 4px solid #F9A825; padding: 12px 16px; margin: 16px 0; border-radius: 4px; }
+    .callout strong { color: #E65100; }
   </style>
 </head>
 <body>
   <h1>Política de Privacidad - PetCare Pro</h1>
-  <p><strong>Última actualización:</strong> 1 de abril de 2026</p>
+  <p><strong>Última actualización:</strong> 16 de abril de 2026</p>
 
-  <h2>1. Almacenamiento de datos</h2>
-  <p>Todos los datos ingresados en PetCare Pro (mascotas, citas, recordatorios, tratamientos) se almacenan <strong>exclusivamente en el dispositivo del usuario</strong> mediante una base de datos SQLite local. No se envían datos a servidores externos.</p>
+  <h2>1. Introducción</h2>
+  <p>PetCare Pro es una aplicación de gestión para veterinarias y peluquerías caninas. Está diseñada como una herramienta <strong>local y offline-first</strong>: la gran mayoría de los datos permanecen en el dispositivo del usuario. Sin embargo, algunas funciones opcionales (como la consulta clínica asistida por inteligencia artificial) requieren enviar información a servicios de terceros. Esta política describe qué datos se procesan, dónde y con qué propósito.</p>
 
-  <h2>2. Datos recopilados</h2>
-  <p>La aplicación almacena localmente:</p>
+  <h2>2. Datos almacenados localmente</h2>
+  <p>Los siguientes datos se guardan <strong>exclusivamente en el dispositivo</strong> mediante una base de datos SQLite local. No se sincronizan ni se envían a servidores:</p>
   <ul>
-    <li>Nombres de mascotas, especie, raza, fecha de nacimiento</li>
-    <li>Nombres y teléfonos de los dueños</li>
-    <li>Citas, recordatorios y tratamientos veterinarios</li>
-    <li>Notas ingresadas por el usuario</li>
+    <li>Información de mascotas: nombre, especie, raza, fecha de nacimiento, peso, notas.</li>
+    <li>Información de dueños: nombre y teléfono (ingresados manualmente o importados de contactos).</li>
+    <li>Citas, recordatorios y tratamientos veterinarios.</li>
+    <li>Historial de peso y plantillas de tratamientos.</li>
+    <li>Configuración de la aplicación y preferencias de usuario.</li>
   </ul>
   <p><strong>No recopilamos</strong> datos de ubicación, identificadores publicitarios, ni información personal más allá de lo ingresado voluntariamente por el usuario.</p>
 
-  <h2>3. Permisos</h2>
+  <h2>3. Datos enviados a servicios externos</h2>
+  <p>PetCare Pro se comunica con servicios de terceros únicamente en los siguientes casos:</p>
+
+  <h3>3.1 Consulta clínica asistida por IA (función opcional, solo usuarios PRO)</h3>
+  <p>Cuando el usuario utiliza la función de sugerencia clínica por IA, se envía la siguiente información al servicio <strong>OpenRouter</strong> (agregador de modelos de lenguaje, con sede en Estados Unidos):</p>
   <ul>
-    <li><strong>Contactos (READ_CONTACTS):</strong> Opcional. Se usa únicamente para importar nombre y teléfono del dueño desde la agenda del dispositivo. No se copian ni sincronizan contactos.</li>
-    <li><strong>Facturación (BILLING):</strong> Para procesar compras in-app a través de Google Play.</li>
+    <li>Especie del paciente (perro, gato, otro).</li>
+    <li>Raza (si se indica, seleccionada de lista cerrada).</li>
+    <li>Peso y edad aproximada (si se indican).</li>
+    <li><strong>Síntomas clínicos</strong> descritos por el profesional veterinario en texto libre.</li>
+  </ul>
+  <p>OpenRouter enruta la solicitud a uno de los modelos de inteligencia artificial disponibles (proveedores como Arcee AI, MiniMax, Google, OpenAI o Anthropic, según disponibilidad). La respuesta generada se usa únicamente para mostrar una sugerencia de apoyo clínico en la app y no se almacena en ningún servidor externo por parte de PetCare Pro.</p>
+
+  <div class="callout">
+    <strong>Recomendación importante:</strong> al describir síntomas, evite incluir información que identifique al dueño o al paciente (nombres propios, cédulas, direcciones, teléfonos). La app no envía esa información de forma automática, pero el campo de síntomas es texto libre. Use únicamente descripciones clínicas (ej: "vómito desde ayer, diarrea con sangre, decaído"), no identificadores personales.
+  </div>
+
+  <p>El uso de esta función es <strong>estrictamente opcional</strong>. El usuario acepta el envío de datos a OpenRouter y al proveedor del modelo al presionar el botón "Generar sugerencia". Si no desea compartir datos con terceros, no utilice la función de IA.</p>
+
+  <h3>3.2 Validación de compras in-app</h3>
+  <p>Cuando el usuario realiza una compra de la versión PRO, la transacción se procesa por Google Play Billing y se valida mediante RevenueCat. Solo se transmite información técnica de la transacción (identificador de producto, estado de la compra), no datos personales ni clínicos.</p>
+
+  <h2>4. Permisos del sistema</h2>
+  <ul>
+    <li><strong>Contactos (READ_CONTACTS):</strong> opcional. Se usa únicamente para importar nombre y teléfono del dueño desde la agenda del dispositivo al crear o editar una cita. No se copian ni sincronizan contactos hacia ningún servidor.</li>
+    <li><strong>Facturación (BILLING):</strong> para procesar compras in-app a través de Google Play.</li>
+    <li><strong>Notificaciones:</strong> opcional. Solo se usan para recordatorios locales de citas y vacunación programados por el usuario.</li>
   </ul>
 
-  <h2>4. Integración con WhatsApp</h2>
-  <p>La aplicación permite abrir WhatsApp con mensajes prellenados para contactar a los dueños de mascotas. Esto se realiza mediante un enlace web estándar (wa.me). No se accede a conversaciones ni datos de WhatsApp.</p>
+  <h2>5. Integración con WhatsApp</h2>
+  <p>La aplicación permite abrir WhatsApp con mensajes prellenados para contactar a los dueños de mascotas. Esto se realiza mediante un enlace web estándar (wa.me), abierto desde el dispositivo del usuario. PetCare Pro no accede a conversaciones ni datos de WhatsApp, ni envía datos directamente a los servidores de WhatsApp/Meta.</p>
 
-  <h2>5. Compras in-app</h2>
-  <p>PetCare Pro ofrece una versión PRO mediante compra única procesada por Google Play Billing. La validación de compras se realiza a través de RevenueCat, un servicio de terceros que recibe únicamente información de la transacción de Google Play, no datos personales del usuario.</p>
-
-  <h2>6. Servicios de terceros</h2>
+  <h2>6. Servicios de terceros utilizados</h2>
   <ul>
-    <li><strong>RevenueCat:</strong> Gestión de compras in-app. <a href="https://www.revenuecat.com/privacy">Política de privacidad</a></li>
-    <li><strong>Google Play Billing:</strong> Procesamiento de pagos.</li>
+    <li><strong>OpenRouter</strong> (Estados Unidos): enrutamiento de consultas a modelos de IA. <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener">Política de privacidad</a>. Según sus términos, OpenRouter no almacena el contenido de las solicitudes de forma predeterminada en su nivel gratuito; los proveedores de modelos subyacentes aplican sus propias políticas.</li>
+    <li><strong>Proveedores de modelos de IA</strong>: la solicitud puede ser procesada por uno de los siguientes, según disponibilidad en el momento: Arcee AI, MiniMax, Google (Gemma/Gemini), OpenAI (GPT), Anthropic (Claude). Cada proveedor aplica su propia política de retención de datos. Consulte sus políticas de privacidad públicas para más detalle.</li>
+    <li><strong>RevenueCat</strong>: gestión de compras in-app. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">Política de privacidad</a>.</li>
+    <li><strong>Google Play Billing</strong>: procesamiento de pagos. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad</a>.</li>
   </ul>
 
   <h2>7. Seguridad</h2>
-  <p>Los datos se almacenan localmente en SQLite con modo WAL (Write-Ahead Logging) para integridad de datos. No se transmiten datos por internet excepto para la validación de compras in-app.</p>
+  <p>Los datos locales se almacenan en SQLite con modo WAL (Write-Ahead Logging) para integridad. Las comunicaciones con servicios externos (OpenRouter, RevenueCat, Google Play) se realizan sobre HTTPS/TLS. Las claves de API que identifican a la aplicación ante los servicios se gestionan mediante variables de entorno del proceso de compilación, no son visibles al usuario.</p>
 
   <h2>8. Retención y eliminación</h2>
-  <p>Los datos persisten mientras la aplicación esté instalada. Al desinstalar la aplicación, todos los datos locales se eliminan permanentemente del dispositivo.</p>
+  <p>Los datos locales persisten mientras la aplicación esté instalada. Al desinstalar la aplicación, todos los datos locales se eliminan permanentemente del dispositivo. La app incluye, dentro de la sección de configuración, funciones para exportar una copia de seguridad en formato JSON y para restaurarla en otro dispositivo. El usuario es responsable de la custodia de esos archivos de respaldo.</p>
+  <p>Los datos enviados a servicios de IA no se asocian a identificadores de usuario por parte de PetCare Pro. La retención en los servidores de terceros depende de las políticas de cada uno.</p>
 
-  <h2>9. Menores de edad</h2>
-  <p>La aplicación no está dirigida a menores de 13 años y no recopila intencionalmente información de menores.</p>
+  <h2>9. Derechos del titular (Ley 1581 de 2012 - Colombia)</h2>
+  <p>Como usuario en Colombia, usted tiene derecho a:</p>
+  <ul>
+    <li>Conocer, actualizar y rectificar sus datos.</li>
+    <li>Solicitar la eliminación de sus datos locales (desinstalando la aplicación).</li>
+    <li>Revocar la autorización para el uso de funciones opcionales (dejando de usar la consulta por IA).</li>
+    <li>Presentar consultas o reclamos ante la Superintendencia de Industria y Comercio (SIC).</li>
+  </ul>
 
-  <h2>10. Cambios en esta política</h2>
-  <p>Cualquier cambio en esta política se reflejará en esta página con la fecha de actualización correspondiente.</p>
+  <h2>10. IA como herramienta de apoyo (descargo de responsabilidad)</h2>
+  <p>Las sugerencias de diagnóstico y tratamiento generadas por IA son <strong>herramientas de apoyo clínico</strong> dirigidas a profesionales veterinarios. No constituyen diagnóstico médico veterinario oficial, no reemplazan la evaluación clínica directa del paciente, y el criterio profesional del usuario prevalece en todo momento sobre las sugerencias automatizadas. El usuario asume la responsabilidad final sobre toda decisión clínica derivada del uso de la aplicación.</p>
 
-  <h2>11. Contacto</h2>
-  <p>Para preguntas sobre esta política de privacidad:</p>
+  <h2>11. Menores de edad</h2>
+  <p>La aplicación no está dirigida a menores de 13 años y no recopila intencionalmente información de menores. Su audiencia objetivo son profesionales veterinarios y auxiliares de peluquería canina.</p>
+
+  <h2>12. Cambios en esta política</h2>
+  <p>Cualquier cambio en esta política se reflejará en esta página con la fecha de actualización correspondiente. Se recomienda a los usuarios revisar esta política periódicamente. Los cambios materiales se notificarán dentro de la aplicación cuando sea aplicable.</p>
+
+  <h2>13. Contacto</h2>
+  <p>Para preguntas sobre esta política de privacidad o para ejercer sus derechos como titular de datos:</p>
   <p><strong>Email:</strong> johanaplication@gmail.com</p>
 </body>
 </html>
