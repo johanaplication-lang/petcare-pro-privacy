@@ -13,7 +13,7 @@
 </head>
 <body>
   <h1>Política de Privacidad - PetCare Pro</h1>
-  <p><strong>Última actualización:</strong> 16 de abril de 2026</p>
+  <p><strong>Última actualización:</strong> 24 de abril de 2026</p>
 
   <h2>1. Introducción</h2>
   <p>PetCare Pro es una aplicación de gestión para veterinarias y peluquerías caninas. Está diseñada como una herramienta <strong>local y offline-first</strong>: la gran mayoría de los datos permanecen en el dispositivo del usuario. Sin embargo, algunas funciones opcionales (como la consulta clínica asistida por inteligencia artificial) requieren enviar información a servicios de terceros. Esta política describe qué datos se procesan, dónde y con qué propósito.</p>
@@ -27,12 +27,20 @@
     <li>Historial de peso y plantillas de tratamientos.</li>
     <li>Configuración de la aplicación y preferencias de usuario.</li>
   </ul>
-  <p><strong>No recopilamos</strong> datos de ubicación, identificadores publicitarios, ni información personal más allá de lo ingresado voluntariamente por el usuario.</p>
+  <p><strong>No recopilamos</strong> datos de ubicación, identificadores publicitarios (Advertising ID), ni información personal más allá de lo ingresado voluntariamente por el usuario.</p>
 
   <h2>3. Datos enviados a servicios externos</h2>
   <p>PetCare Pro se comunica con servicios de terceros únicamente en los siguientes casos:</p>
 
-  <h3>3.1 Consulta clínica asistida por IA (función opcional, solo usuarios PRO)</h3>
+  <h3>3.1 Identificador del dispositivo (Android ID) para gestión del período de prueba</h3>
+  <p>Al iniciar la aplicación, PetCare Pro envía a <strong>RevenueCat</strong> (proveedor de gestión de suscripciones, con sede en Estados Unidos) el <strong>Android ID</strong> del dispositivo. Este identificador, provisto por el sistema operativo Android, se utiliza exclusivamente con dos propósitos:</p>
+  <ul>
+    <li><strong>Prevención de fraude del período de prueba:</strong> al vincular la fecha de inicio del trial al dispositivo, se evita que un mismo usuario reinicie el período de prueba borrando los datos de la aplicación.</li>
+    <li><strong>Restauración de compras:</strong> permite recuperar automáticamente la licencia PRO si el usuario reinstala la aplicación o cambia de dispositivo vinculado a la misma cuenta de Google.</li>
+  </ul>
+  <p>El Android ID <strong>no es un identificador publicitario</strong>, no se utiliza para perfilado ni para publicidad, y no se combina con información personal. La comunicación se realiza sobre HTTPS/TLS. RevenueCat aplica su propia política de retención de datos técnicos de suscripción.</p>
+
+  <h3>3.2 Consulta clínica asistida por IA (función opcional, solo usuarios PRO)</h3>
   <p>Cuando el usuario utiliza la función de sugerencia clínica por IA, se envía la siguiente información al servicio <strong>OpenRouter</strong> (agregador de modelos de lenguaje, con sede en Estados Unidos):</p>
   <ul>
     <li>Especie del paciente (perro, gato, otro).</li>
@@ -48,8 +56,8 @@
 
   <p>El uso de esta función es <strong>estrictamente opcional</strong>. El usuario acepta el envío de datos a OpenRouter y al proveedor del modelo al presionar el botón "Generar sugerencia". Si no desea compartir datos con terceros, no utilice la función de IA.</p>
 
-  <h3>3.2 Validación de compras in-app</h3>
-  <p>Cuando el usuario realiza una compra de la versión PRO, la transacción se procesa por Google Play Billing y se valida mediante RevenueCat. Solo se transmite información técnica de la transacción (identificador de producto, estado de la compra), no datos personales ni clínicos.</p>
+  <h3>3.3 Validación de compras in-app</h3>
+  <p>Cuando el usuario realiza una compra de la versión PRO, la transacción se procesa por <strong>Google Play Billing</strong> y se valida mediante <strong>RevenueCat</strong>. Se transmite información técnica de la transacción (identificador de producto, token de compra, estado de la transacción, Android ID del dispositivo) con el único fin de verificar y mantener activa la licencia PRO. No se transmiten datos personales ni clínicos.</p>
 
   <h2>4. Permisos del sistema</h2>
   <ul>
@@ -72,9 +80,33 @@
   <h2>7. Seguridad</h2>
   <p>Los datos locales se almacenan en SQLite con modo WAL (Write-Ahead Logging) para integridad. Las comunicaciones con servicios externos (OpenRouter, RevenueCat, Google Play) se realizan sobre HTTPS/TLS. Las claves de API que identifican a la aplicación ante los servicios se gestionan mediante variables de entorno del proceso de compilación, no son visibles al usuario.</p>
 
-  <h2>8. Retención y eliminación</h2>
-  <p>Los datos locales persisten mientras la aplicación esté instalada. Al desinstalar la aplicación, todos los datos locales se eliminan permanentemente del dispositivo. La app incluye, dentro de la sección de configuración, funciones para exportar una copia de seguridad en formato JSON y para restaurarla en otro dispositivo. El usuario es responsable de la custodia de esos archivos de respaldo.</p>
-  <p>Los datos enviados a servicios de IA no se asocian a identificadores de usuario por parte de PetCare Pro. La retención en los servidores de terceros depende de las políticas de cada uno.</p>
+  <h2>8. Retención y eliminación de datos</h2>
+  <p>A continuación se describen los procedimientos para que un usuario de <strong>PetCare Pro</strong> (desarrollada por Johan Nicolás Vásquez) solicite la eliminación de sus datos, así como los tipos de datos afectados y los periodos de retención.</p>
+
+  <h3>8.1 Tipos de datos y dónde se almacenan</h3>
+  <ul>
+    <li><strong>Datos locales en el dispositivo</strong> (mascotas, dueños, citas, recordatorios, tratamientos, historial de peso, plantillas, configuración): almacenados únicamente en la base de datos SQLite interna de la aplicación en el dispositivo del usuario. No se envían a ningún servidor.</li>
+    <li><strong>Android ID e historial de compras</strong>: almacenados por RevenueCat y Google Play Billing, vinculados al dispositivo y a la cuenta de Google Play del usuario, para gestionar la licencia PRO y el período de prueba.</li>
+    <li><strong>Síntomas clínicos y datos de mascota enviados a la IA</strong> (solo si el usuario activa manualmente la función): procesados por OpenRouter y el proveedor del modelo de IA en el momento de la consulta.</li>
+  </ul>
+
+  <h3>8.2 Cómo eliminar tus datos — pasos para el usuario</h3>
+  <ol>
+    <li><strong>Para eliminar todos los datos locales:</strong> desinstala la aplicación PetCare Pro desde la configuración de tu dispositivo Android (Ajustes → Aplicaciones → PetCare Pro → Desinstalar). Esta acción <strong>elimina permanentemente e inmediatamente</strong> toda la información almacenada localmente: mascotas, dueños, citas, recordatorios, tratamientos, historial de peso, plantillas y configuración. Esta operación es irreversible.</li>
+    <li><strong>Para eliminar el identificador del dispositivo (Android ID) y el historial de compras asociados a RevenueCat:</strong> envía un correo electrónico a <strong>johanaplication@gmail.com</strong> con el asunto "Solicitud de eliminación de datos — PetCare Pro", indicando el Android ID del dispositivo (si lo conoces) o la dirección de correo de la cuenta de Google Play usada para la compra. La solicitud se procesará en un plazo máximo de <strong>30 días</strong>.</li>
+    <li><strong>Para revocar el consentimiento del uso de la IA:</strong> simplemente deja de usar la función de consulta clínica asistida por IA. No hay datos previos que eliminar ya que PetCare Pro no los almacena.</li>
+  </ol>
+
+  <h3>8.3 Periodos de retención</h3>
+  <ul>
+    <li><strong>Datos locales:</strong> retenidos mientras la aplicación esté instalada. Eliminación: inmediata al desinstalar.</li>
+    <li><strong>Android ID en RevenueCat:</strong> retenido mientras exista la cuenta técnica (vinculada al dispositivo). Se elimina a solicitud del usuario en un máximo de 30 días, o automáticamente según la política de retención de RevenueCat.</li>
+    <li><strong>Historial de compras en Google Play Billing:</strong> retenido según la política de Google Play. El usuario puede gestionarlo desde <a href="https://play.google.com/store/account" target="_blank" rel="noopener">su cuenta de Google Play</a>.</li>
+    <li><strong>Consultas de IA:</strong> no son almacenadas por PetCare Pro. La retención en OpenRouter y los proveedores de modelos se rige por sus propias políticas de privacidad (enlazadas en la sección 6).</li>
+  </ul>
+
+  <h3>8.4 Copia de seguridad</h3>
+  <p>La aplicación incluye, dentro de la sección de configuración, funciones para exportar una copia de seguridad de los datos locales en formato JSON y para restaurarla en otro dispositivo. El usuario es responsable de la custodia y eliminación de esos archivos de respaldo.</p>
 
   <h2>9. Derechos del titular (Ley 1581 de 2012 - Colombia)</h2>
   <p>Como usuario en Colombia, usted tiene derecho a:</p>
